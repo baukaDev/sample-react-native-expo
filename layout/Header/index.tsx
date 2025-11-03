@@ -1,5 +1,6 @@
 import StyledText from "@/components/StyledText"
 import { COLORS } from "@/constants/ui"
+import { getFullFormatedDate } from "@/helpers/data"
 import React from "react"
 import { StyleSheet, View } from "react-native"
 
@@ -9,11 +10,13 @@ type HeaderProps = {
 }
 
 const Header: React.FC<HeaderProps> = ({ totalTodos, completedTodos }) => {
+  const formatDate = getFullFormatedDate(new Date())
+
   return (
     <View style={styles.container}>
       <View style={styles.headerMainContent}>
-        <StyledText>Todo App</StyledText>
-        <StyledText>March 15, 2025</StyledText>
+        <StyledText variant="title">Todo App</StyledText>
+        <StyledText variant="subTitle">{formatDate}</StyledText>
       </View>
       <StyledText>
         Completed: {completedTodos}/{totalTodos}
