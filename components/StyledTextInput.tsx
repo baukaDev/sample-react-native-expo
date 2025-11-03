@@ -2,12 +2,17 @@ import { COLORS } from "@/constants/ui"
 import React from "react"
 import { StyleSheet, TextInput, TextInputProps } from "react-native"
 
-type StyledTextInputProps = TextInputProps
+type StyledTextInputProps = TextInputProps & {
+  isError?: boolean
+}
 
-const StyledTextInput: React.FC<StyledTextInputProps> = ({ ...props }) => {
+const StyledTextInput: React.FC<StyledTextInputProps> = ({
+  isError,
+  ...props
+}) => {
   return (
     <TextInput
-      style={[style.input, props.style]}
+      style={[style.input, props.style, isError ? style.error : null]}
       {...props}
       placeholderTextColor={COLORS.PLACEHOLDER}
     />
@@ -23,6 +28,10 @@ const style = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.PRIMARY_BORDER,
     flex: 1,
+  },
+
+  error: {
+    borderColor: COLORS.PRIMARY_RED,
   },
 })
 

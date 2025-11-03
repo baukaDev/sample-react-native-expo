@@ -12,7 +12,7 @@ type StyledButtonProps = TouchableOpacityProps & {
   label?: string
   icon?: React.ComponentProps<typeof Ionicons>["name"]
   size?: "default" | "small" | "large"
-  variant?: "primary" | "delete"
+  variant?: "primary" | "delete" | "success"
 }
 
 const StyledButton: React.FC<StyledButtonProps> = ({
@@ -20,18 +20,28 @@ const StyledButton: React.FC<StyledButtonProps> = ({
   icon,
   size = "default",
   variant = "primary",
+  disabled,
   ...props
 }) => {
+  const textVariant = (() => {
+    if (size == "large") return "heading"
+    return "small"
+  })()
+
   return (
     <TouchableOpacity
       {...props}
+      disabled={disabled}
       style={[
+        disabled ? styles.disabled : null,
         styles.base,
         size === "small" ? styles.small : null,
+        size === "large" ? styles.large : null,
         variant === "delete" ? styles.delete : null,
+        variant === "success" ? styles.successButton : null,
       ]}
     >
-      {label && <StyledText>{label}</StyledText>}
+      {label && <StyledText variant={textVariant}>{label}</StyledText>}
       {icon && <Ionicons name={icon} size={14} color={COLORS.PRIMARY_TEXT} />}
     </TouchableOpacity>
   )
@@ -54,10 +64,23 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
 
+  large: {
+    paddingHorizontal: 30,
+    // paddingVertical: 20,
+  },
+
   //variants
 
   delete: {
     backgroundColor: COLORS.PRIMARY_RED,
+  },
+
+  successButton: {
+    backgroundColor: COLORS.SUCCESS,
+  },
+
+  disabled: {
+    opacity: 0.5,
   },
 })
 

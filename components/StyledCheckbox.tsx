@@ -13,7 +13,7 @@ const StyledCheckbox: React.FC<StyledCheckboxProps> = ({
   onCheck,
 }) => {
   return (
-    <TouchableOpacity>
+    <TouchableOpacity onPress={onCheck}>
       <Ionicons
         name={checked ? "checkmark-circle" : "ellipse-outline"}
         size={24}
