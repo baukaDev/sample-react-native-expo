@@ -16,7 +16,7 @@ const Header: React.FC<HeaderProps> = ({ totalTodos, completedTodos }) => {
     <View style={styles.container}>
       <View style={styles.headerMainContent}>
         <StyledText variant="title">Todo App</StyledText>
-        <StyledText variant="subTitle">{formatDate}</StyledText>
+        <StyledText variant="forHeader">{formatDate}</StyledText>
       </View>
       <StyledText>
         Completed: {completedTodos}/{totalTodos}

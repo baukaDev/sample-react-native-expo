@@ -46,7 +46,7 @@ const TodoItem: React.FC<TodoItemProps> = ({
           style={[isComplated ? styles.checkedStyle : null]}
           variant="subTitle"
         >
-          {title}, {id}
+          {title}
         </StyledText>
       </View>
       <View style={styles.controlsContainer}>
@@ -71,6 +71,7 @@ const TodoItem: React.FC<TodoItemProps> = ({
           isOpen={isDeleteModalOpen}
           onClose={() => setIsDeleteModalOpen(false)}
           onDelete={onConfirmDelete}
+          title={title}
         />
       </View>
     </View>
@@ -85,6 +86,7 @@ const styles = StyleSheet.create({
     padding: 15,
     marginVertical: 8,
     backgroundColor: COLORS.SECONDARY_BACKGROUND,
+    width: "auto",
   },
 
   checkTitleContainer: {

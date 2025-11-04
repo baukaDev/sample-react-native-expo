@@ -4,7 +4,7 @@ import StyledText from "@/components/StyledText"
 import StyledTextInput from "@/components/StyledTextInput"
 import { Todo } from "@/types/todo"
 import React, { useEffect, useState } from "react"
-import { StyleSheet, View } from "react-native"
+import { StyleSheet, Vibration, View } from "react-native"
 
 type EditTodoModalProps = {
   isOpen: boolean
@@ -35,6 +35,7 @@ const EditTodoModal: React.FC<EditTodoModalProps> = ({
       return
     }
     onUpdate(updatedTitle)
+    Vibration.vibrate(50)
     onClose()
   }
 
@@ -52,6 +53,9 @@ const EditTodoModal: React.FC<EditTodoModalProps> = ({
           <StyledTextInput
             value={updatedTitle}
             onChangeText={setUpdatedTitle}
+            multiline={true}
+            numberOfLines={4}
+            textAlignVertical="top"
             isError={inputError}
             placeholder="Edit Todo..."
           />
@@ -75,7 +79,7 @@ const styles = StyleSheet.create({
     gap: 20,
   },
   inputContainer: {
-    minHeight: 60,
+    minHeight: 150,
   },
   buttonsContainer: {
     flexDirection: "row",

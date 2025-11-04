@@ -28,6 +28,7 @@ const style = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.PRIMARY_BORDER,
     flex: 1,
+    height: "auto",
   },
 
   error: {
