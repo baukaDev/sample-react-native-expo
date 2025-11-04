@@ -4,7 +4,7 @@ import { StyleProp, StyleSheet, Text, TextProps, TextStyle } from "react-native"
 
 type StyledTextProps = TextProps & {
   style?: StyleProp<TextStyle>
-  variant?: "primary" | "title" | "subTitle" | "small" | "heading"
+  variant?: "primary" | "title" | "subTitle" | "small" | "heading" | "forHeader"
 }
 
 const StyledText: React.FC<StyledTextProps> = ({
@@ -21,6 +21,7 @@ const StyledText: React.FC<StyledTextProps> = ({
         variant === "subTitle" ? styles.subTitle : null,
         variant === "small" ? styles.small : null,
         variant === "heading" ? styles.heading : null,
+        variant === "forHeader" ? styles.forHeader : null,
       ]}
       {...props}
     />
@@ -37,6 +38,13 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
   },
   subTitle: {
+    fontSize: 18,
+    lineHeight: 24,
+    fontWeight: "300",
+    width: 230,
+  },
+
+  forHeader: {
     fontSize: 18,
     lineHeight: 24,
     fontWeight: "300",

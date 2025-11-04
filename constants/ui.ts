@@ -1,11 +1,15 @@
 export const COLORS = {
-  PRIMARY_BACKGROUND: "#131519",
-  SECONDARY_BACKGROUND: "#1F1F21",
-  PRIMARY_TEXT: "#FFF",
-  PRIMARY_ACTIVE_BUTTON: "#005BF0",
-  PRIMARY_RED: "#C83135",
+  // Base surfaces
+  PRIMARY_BACKGROUND: "#0E1117", // main background
+  SECONDARY_BACKGROUND: "#161B22", // cards / elevated surfaces
 
-  SUCCESS: "#4CAF50",
-  PRIMARY_BORDER: "#808080",
-  PLACEHOLDER: "#909090",
+  // Text & UI
+  PRIMARY_TEXT: "#E6EDF3", // primary text on dark
+  PLACEHOLDER: "#9da8b4ff", // muted placeholder text
+  PRIMARY_BORDER: "#30363D", // subtle borders/dividers
+
+  // Accents
+  PRIMARY_ACTIVE_BUTTON: "#2F81F7", // primary action
+  SUCCESS: "#2EA043",
+  PRIMARY_RED: "#F85149",
 }
